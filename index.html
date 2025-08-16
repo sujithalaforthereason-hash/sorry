@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday & Sorry</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body, html {
+        height: 100%;
+        font-family: "Georgia", serif;
+        overflow: hidden;
+    }
+
+    /* Fullscreen background image */
+      .bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.6) blur(2px);
+    }
+
+    .content {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    #card {
+        width: 400px;
+        background: rgba(173, 144, 179, 0.9); /* light blue with opacity */
+        border: 2px solid #ff4d6d;
+        border-radius: 25px;
+        padding: 20px 25px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        color: #fff;
+    }
+
+    #card h1 {
+        font-size: 25px;
+        background: linear-gradient(90deg, #578f91, #715588);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text; /* for Firefox */
+        color: transparent;
+        margin-bottom: 20px;
+    }
+
+    #card img {
+        width: 150px;
+        margin: 15px 0;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+#card p { 
+    font-size: 22px; 
+    line-height: 1.6; 
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #f5f2f5, #f0f1eb, #ffffff);
+    -webkit-background-clip: text; /* Chrome, Safari */
+    -webkit-text-fill-color: transparent; /* Chrome, Safari */
+    background-clip: text; /* Firefox */
+    color: transparent; /* Firefox fallback */
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    opacity: 0; 
+    transform: translateY(20px); 
+    animation: floatText 1s forwards; 
+    margin-bottom: 25px;
+}
+
+
+
+    @keyframes floatText {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .floatButton {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #ff6a00, #ee0979);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        transition: transform 0.3s, box-shadow 0.3s;
+        opacity: 0;
+        transform: translateY(50px);
+        animation: slideIn 1s forwards;
+        animation-delay: 1s;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .floatButton:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Original background image -->
+<img src="https://img.freepik.com/free-vector/realistic-style-technology-particle-background_23-2148426704.jpg" class="bg" alt="purple Background">
+
+<div class="content">
+    <div id="card">
+        <h1>My sorry letter to you 💌</h1>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR962s9TYAk481HLnkNXzAODlloYP29Ab5O0w&s" alt="sad bear">
+        <p class="line">I've been sitting here for hours,<br>
+           trying to find the right words...<br>
+        </p>
+        <a href="index2.html" class="floatButton">Continue reading</a>
+    </div>
+</div>
+
+<script>
+    const lines = document.querySelectorAll('.line');
+    lines.forEach((line, index) => {
+        line.style.animationDelay = `${index * 1.5}s`;
+    });
+</script>
+</body>
+</html>

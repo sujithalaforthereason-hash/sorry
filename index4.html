@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Georgia", serif;
+    color: #fff;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.6) blur(2px);
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: fadeSlideDown 2s forwards;
+    animation-delay: 0.5s;
+    background: linear-gradient(90deg, #ffecd2, #fcb69f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @keyframes fadeSlideDown {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .gift {
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .gift:hover {
+    transform: scale(1.1);
+  }
+
+  .openBtn {
+    margin-top: 30px;
+    padding: 14px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5), 0 0 15px rgba(238,9,121,0.7);
+    transition: all 0.4s ease-in-out;
+  }
+
+  .openBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 25px rgba(255,106,0,0.9);
+    background: linear-gradient(135deg, #ee0979, #ff6a00);
+  }
+
+  .message p {
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 700px;
+    opacity: 0;
+    transform: translateY(50px);
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #ffecd2, #fcb69f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .message.show p {
+    animation: slideUp 1s forwards;
+  }
+
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hearts animation */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 3s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(-50px) rotate(0deg); opacity: 1;}
+    100% {transform: translateY(100vh) rotate(360deg); opacity: 0;}
+  }
+
+</style>
+</head>
+<body>
+
+<img src="https://images.unsplash.com/photo-1435224668334-0f82ec57b605?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c3RhciUyMGJhY2tncm91bmR8ZW58MHx8MHx8fDA%3D" class="bg" alt="Background">
+
+<h1>I have something special for you</h1>
+
+<img id="gift" src="https://png.pngtree.com/png-clipart/20230813/original/pngtree-vector-gift-box-isolated-design-design-bow-drawing-vector-picture-image_10584523.png" alt="Gift" class="gift">
+
+<button id="openBtn" class="openBtn" onclick="openGift()">Click to open</button>
+
+<div id="message" class="message">
+  <p>I love u Kriti i really love u. And i promise ab se no koi faltu baate sirf tereko pyar dena. Bhaut jada pyar ho gaya hai aapse, bhaut trust hai terepe Kriti. Tu tension na lena sab thik hoga mai hu na.</p>
+  <p>You mean everything to me ❤️</p>
+</div>
+
+<script>
+function openGift() {
+  // Hide gift and button
+  document.getElementById('gift').style.display = 'none';
+  document.getElementById('openBtn').style.display = 'none';
+
+  const message = document.getElementById('message');
+  message.classList.add('show');
+
+  // Add falling hearts for last paragraph
+  const lastPara = message.querySelectorAll('p')[1];
+  for(let i=0; i<15; i++){
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random()*window.innerWidth + 'px';
+    heart.style.animationDuration = (2+Math.random()*2)+'s';
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+
+    // Remove heart after animation
+    setTimeout(()=>heart.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>

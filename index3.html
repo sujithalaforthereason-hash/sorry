@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Message</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Georgia", serif;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.6) blur(2px);
+    }
+
+    .container {
+      max-width: 800px;
+      padding: 20px;
+    }
+
+ p {
+  font-size: 22px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeSlide 1.5s forwards;
+  
+  /* Gradient Text */
+  background: linear-gradient(90deg, #ffecd2, #fcb69f);
+  -webkit-background-clip: text; /* Chrome, Safari */
+  -webkit-text-fill-color: transparent; /* Chrome, Safari fallback */
+  
+  /* Firefox fallback */
+  background-clip: text;
+  color: transparent;
+}
+
+    /* Animation for text */
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animation delays for each line */
+    p:nth-child(1) { animation-delay: 0.5s; }
+    p:nth-child(3) { animation-delay: 2s; }
+    p:nth-child(5) { animation-delay: 5s; }
+
+    /* Button Styling */
+    .button {
+      margin-top: 30px;
+      padding: 14px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5), 0 0 15px rgba(238,9,121,0.7);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.4s ease-in-out;
+      animation: showButton 1s forwards;
+      animation-delay: 4s; /* button sab text ke baad aaye */
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 25px rgba(255,106,0,0.9);
+      background: linear-gradient(135deg, #ee0979, #ff6a00);
+    }
+
+    @keyframes showButton {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="https://images.unsplash.com/photo-1435224668334-0f82ec57b605?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c3RhciUyMGJhY2tncm91bmR8ZW58MHx8MHx8fDA%3D" 
+       class="bg" alt="Background">
+
+  <div class="container">
+    <p>Happy Birthday Again meri jaan 💖</p>
+    
+    <p>
+      Tum bhaut achi ho yr, jo meko hamesa maaf kar deti ho, kuch bolti bhi nhi, 
+      kabhi danti bhi nhi...  
+      Kabhi kabhi mai kuch ulta sidha bol deta hu, jo shayad tumhe pasand na aata hoga,  
+      lekin usko bas ek point of view ke tarah lena.  
+      Kasam se, bhaut pyar ho gaya hai tumse 💕
+    </p>
+    
+    <p>
+      Bas itna kehna chahta hu... kal raat ke liye maaf kar dena.  
+      Meko khushi deni thi, lekin main fail ho gaya.  
+      Ab sab sahi hai, to bas mujhe thoda sa maaf kar dena,  
+      aur hamesha khush rehna meri sona ji ✨  
+      Love u so much meri jaan ❤️  
+    </p>
+
+    <p style="animation-delay: 7s; font-size: 24px; font-weight: bold;">
+      Can you forgive me...? 🥺
+    </p>
+
+    <a href="index4.html">
+      <button class="button">I need you ➝</button>
+    </a>
+  </div>
+</body>
+</html>
